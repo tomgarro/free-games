@@ -1,0 +1,27 @@
+name: Actualizar lista de juegos gratis
+
+on:
+  schedule:
+    - cron: "35 19 * * *"   # 16:35 en Argentina, antes del mail de las 17:47
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests pillow
+      - run: python juegos.py fetch
+      - name: Guardar cambios
+        run: |
+          git config user.name "free-games-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git commit -m "Lista del $(date -u +%F)" || echo "sin cambios"
+          git push
