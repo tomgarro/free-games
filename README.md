@@ -1,10 +1,14 @@
 # free-games
 
-Mail diario con los juegos gratis (regalos) de Steam, Epic, GOG, itch.io, IndieGala y más.
+Mail diario con los juegos gratis (regalos) de Steam, Epic, GOG, itch.io, IndieGala y más, en escala de grises.
 
-- **GitHub Actions** (`.github/workflows/feed.yml`) corre todos los días a las 16:35 (Argentina): baja la lista de [GamerPower](https://www.gamerpower.com) y las portadas a `data/`.
-- **Tarea programada de Claude** a las 17:47: lee `data/`, arma el mail en escala de grises (`python juegos.py render`) y lo manda solo si hay regalos nuevos.
+Todo corre en **GitHub Actions** (`.github/workflows/feed.yml`) a las 17:47 (Argentina):
+1. Baja la lista de [GamerPower](https://www.gamerpower.com) y las portadas a `data/`.
+2. Si hay regalos que todavía no te mandó (`data/sent.json`), te manda el mail desde tu Gmail.
 
-Para forzar una actualización: pestaña **Actions → Actualizar lista de juegos gratis → Run workflow**.
+**Configuración (una sola vez):** en *Settings → Secrets and variables → Actions* cargá
+`GMAIL_USER` (tu Gmail) y `GMAIL_APP_PASSWORD` (contraseña de aplicación de Google).
 
-Datos de GamerPower.com.
+**Probar ya:** *Actions → Juegos gratis del día → Run workflow* (tildá "forzar" para recibirlo aunque no haya nuevos).
+
+Vista previa local sin mandar nada: `python juegos.py preview` → `out/preview.html`.

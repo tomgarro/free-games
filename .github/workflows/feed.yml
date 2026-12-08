@@ -1,15 +1,22 @@
-name: Actualizar lista de juegos gratis
+name: Juegos gratis del día
 
 on:
   schedule:
-    - cron: "35 19 * * *"   # 16:35 en Argentina, antes del mail de las 17:47
+    - cron: "47 20 * * *"   # 17:47 en Argentina
   workflow_dispatch:
+    inputs:
+      forzar:
+        description: "Mandar el mail aunque no haya regalos nuevos"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
 
+concurrency: free-games
+
 jobs:
-  feed:
+  mail:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -17,11 +24,23 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install requests pillow
-      - run: python juegos.py fetch
-      - name: Guardar cambios
+      - name: Bajar lista y portadas
+        run: python juegos.py fetch
+      - name: Guardar lista (las portadas tienen que estar online antes del mail)
         run: |
           git config user.name "free-games-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data
           git commit -m "Lista del $(date -u +%F)" || echo "sin cambios"
+          git push
+      - name: Mandar mail
+        env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          FORCE_SEND: ${{ inputs.forzar && '1' || '0' }}
+        run: python juegos.py send
+      - name: Guardar lo enviado
+        run: |
+          git add data/sent.json
+          git commit -m "Enviado $(date -u +%F)" || echo "sin cambios"
           git push
