@@ -44,11 +44,11 @@ def fetch():
 
 # ---------- helpers ----------
 def clean_title(t):
-    t = re.sub(r"\s*\((?:[^()]*)\)\s*(Giveaway|Key)?\s*$", "", t)
-    return re.sub(r"\s+(Giveaway|Key)$", "", t).strip()
+    t = re.sub(r"\s*\((?:[^()]*)\)\s*(?:Key\s*)?(?:Giveaway)?\s*$", "", t)
+    return re.sub(r"\s+(?:Key\s*)?(?:Giveaway)?$", "", t).strip()
 
 def store_of(g):
-    m = re.search(r"\(([^()]*)\)\s*(Giveaway|Key)?\s*$", g["title"])
+    m = re.search(r"\(([^()]*)\)\s*(?:Key\s*)?(?:Giveaway)?\s*$", g["title"])
     if m and m.group(1).lower() not in ("mobile", "rift", "pc"):
         return m.group(1)
     p = [x.strip() for x in g["platforms"].split(",") if x.strip() not in ("PC", "DRM-Free")]
