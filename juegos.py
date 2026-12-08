@@ -121,55 +121,30 @@ def render():
         w = g.get("worth") or ""
         return "" if w in ("N/A", "") else w
 
+    # HTML compacto: estilos en <style> (Gmail los respeta) + bgcolor como respaldo.
     def card(g):
+        u, t, w = E(g["open_giveaway_url"]), E(clean_title(g["title"])), worth(g)
         src = img(g["id"], "big")
-        badge = (f'<span style="display:inline-block;background:{C["white"]};color:#000;font:700 10px {SANS};'
-                 f'letter-spacing:2px;padding:4px 8px;border-radius:2px;margin-right:8px">NUEVO</span>') if g["_new"] else ""
-        w = worth(g)
-        price = (f'<span style="color:{C["mute"]};text-decoration:line-through">{E(w)}</span>'
-                 f'&nbsp;&nbsp;<span style="color:{C["white"]};font-weight:700">GRATIS</span>') if w else \
-                f'<span style="color:{C["white"]};font-weight:700">GRATIS</span>'
-        pic = (f'<a href="{E(g["open_giveaway_url"])}"><img src="{src}" width="560" alt="{E(clean_title(g["title"]))}" '
-               f'style="display:block;width:100%;max-width:560px;height:auto;border:0;border-radius:6px 6px 0 0"></a>') if src else ""
-        return f'''
-<tr><td style="padding:0 0 22px">
- <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:{C["card"]};border:1px solid {C["line"]};border-radius:8px">
-  <tr><td>{pic}</td></tr>
-  <tr><td style="padding:20px 22px 22px">
-   <div style="font:600 11px {SANS};letter-spacing:2px;text-transform:uppercase;color:{C["soft"]};margin-bottom:8px">{badge}{E(store_of(g))}</div>
-   <div style="font:400 24px/1.25 {SERIF};color:{C["text"]};margin-bottom:8px">{E(clean_title(g["title"]))}</div>
-   <div style="font:400 14px/1.55 {SANS};color:{C["soft"]};margin-bottom:16px">{E(g["_desc"])}</div>
-   <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
-    <td style="font:400 13px/1.5 {SANS};color:{C["soft"]}">{price}<br><span style="color:{C["mute"]}">{E(ends_txt(g["_end"], now))}</span></td>
-    <td align="right" style="vertical-align:middle"><a href="{E(g["open_giveaway_url"])}" style="display:inline-block;background:{C["white"]};color:#000;font:700 13px {SANS};letter-spacing:1px;text-decoration:none;padding:12px 18px;border-radius:4px">RECLAMAR&nbsp;→</a></td>
-   </tr></table>
-  </td></tr>
- </table>
-</td></tr>'''
+        pic = f'<a href="{u}"><img src="{src}" width="560" alt="{t}" class="hero"></a>' if src else ""
+        badge = '<span class="new">NUEVO</span>' if g["_new"] else ""
+        price = (f'<s class="m">{E(w)}</s>&nbsp; ' if w else "") + '<b class="w">GRATIS</b>'
+        return (f'<tr><td class="gap"><table class="card" bgcolor="{C["card"]}" width="100%" cellpadding="0" cellspacing="0">'
+                f'<tr><td>{pic}</td></tr><tr><td class="in"><div class="k">{badge}{E(store_of(g))}</div>'
+                f'<div class="t">{t}</div><div class="d">{E(g["_desc"])}</div>'
+                f'<table width="100%" cellpadding="0" cellspacing="0"><tr><td class="p">{price}<br><span class="m">{E(ends_txt(g["_end"], now))}</span></td>'
+                f'<td align="right"><a href="{u}" class="btn">RECLAMAR&nbsp;→</a></td></tr></table></td></tr></table></td></tr>')
 
     def row(g):
+        u, t, w = E(g["open_giveaway_url"]), E(clean_title(g["title"])), worth(g)
         src = img(g["id"], "thumb")
-        pic = f'<img src="{src}" width="88" alt="" style="display:block;width:88px;height:auto;border:0;border-radius:4px">' if src else ""
-        w = worth(g)
         meta = " · ".join(x for x in (store_of(g), (w + " → gratis") if w else "", ends_txt(g["_end"], now) if g["_end"] else "") if x)
-        return f'''
-<tr><td style="padding:12px 0;border-top:1px solid {C["line"]}">
- <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
-  <td width="100" style="vertical-align:middle"><a href="{E(g["open_giveaway_url"])}">{pic}</a></td>
-  <td style="vertical-align:middle;padding-left:4px">
-   <a href="{E(g["open_giveaway_url"])}" style="font:400 16px/1.3 {SERIF};color:{C["text"]};text-decoration:none">{E(clean_title(g["title"]))}</a>
-   <div style="font:400 12px/1.5 {SANS};color:{C["mute"]};margin-top:3px">{E(meta)}</div>
-  </td>
-  <td width="24" align="right" style="vertical-align:middle;font:400 16px {SANS};color:{C["mute"]}"><a href="{E(g["open_giveaway_url"])}" style="color:{C["soft"]};text-decoration:none">→</a></td>
- </tr></table>
-</td></tr>'''
+        pic = f'<img src="{src}" width="88" alt="" class="th">' if src else ""
+        return (f'<tr><td class="row"><a href="{u}" class="rl"><table width="100%" cellpadding="0" cellspacing="0"><tr>'
+                f'<td width="100">{pic}</td><td><div class="rt">{t}</div><div class="rm">{E(meta)}</div></td>'
+                f'<td width="20" class="ar">→</td></tr></table></a></td></tr>')
 
     def section(title, sub, body):
-        return f'''
-<tr><td style="padding:14px 0 14px">
- <div style="font:600 11px {SANS};letter-spacing:3px;text-transform:uppercase;color:{C["soft"]}">{E(title)}</div>
- {f'<div style="font:400 13px {SANS};color:{C["mute"]};margin-top:4px">{E(sub)}</div>' if sub else ""}
-</td></tr>{body}'''
+        return f'<tr><td class="sec"><div class="sh">{E(title)}</div><div class="ss">{E(sub)}</div></td></tr>{body}'
 
     total_worth = sum(float(re.sub(r"[^\d.]", "", worth(g)) or 0) for g in feat)
     fecha = f"{DIAS[local.weekday()].capitalize()} {local.day} de {MESES[local.month-1]}"
@@ -180,23 +155,36 @@ def render():
     if other:
         body += section("Otras plataformas", "Celular, VR y consolas", "".join(row(g) for g in other))
 
-    mail = f'''<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="dark light"><meta name="supported-color-schemes" content="dark light"><title>Juegos gratis</title></head>
-<body style="margin:0;padding:0;background:{C["bg"]}">
-<div style="display:none;max-height:0;overflow:hidden">{E(", ".join(clean_title(g["title"]) for g in (new or feat)[:4]))}</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:{C["bg"]}"><tr><td align="center" style="padding:28px 14px 40px">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px">
- <tr><td style="padding:6px 0 26px;border-bottom:1px solid {C["line"]}">
-  <div style="font:600 11px {SANS};letter-spacing:4px;text-transform:uppercase;color:{C["mute"]}">{E(fecha)}</div>
-  <div style="font:400 38px/1.1 {SERIF};color:{C["white"]};margin:10px 0 10px">Juegos gratis</div>
-  <div style="font:400 14px/1.5 {SANS};color:{C["soft"]}">{E(kicker)} · {len(items)} regalos activos{f" · destacados por US${total_worth:,.0f}" if total_worth else ""}</div>
- </td></tr>
- <tr><td style="height:18px"></td></tr>
- {body}
- <tr><td style="padding:26px 0 0;border-top:1px solid {C["line"]};font:400 11px/1.6 {SANS};color:{C["mute"]};text-align:center">
-  Datos de <a href="https://www.gamerpower.com" style="color:{C["soft"]}">GamerPower.com</a> · Reclamá antes de que cierre cada oferta.
- </td></tr>
-</table></td></tr></table></body></html>'''
+    css = (f'body,.bg{{margin:0;padding:0;background:{C["bg"]}}}'
+           f'.wrap{{padding:28px 14px 40px}}.box{{max-width:600px}}'
+           f'.hd{{padding:6px 0 26px;border-bottom:1px solid {C["line"]}}}'
+           f'.date,.k,.sh{{font:600 11px {SANS};letter-spacing:3px;text-transform:uppercase;color:{C["soft"]}}}.date{{color:{C["mute"]}}}'
+           f'.h1{{font:400 38px/1.1 {SERIF};color:{C["white"]};margin:10px 0}}'
+           f'.sub,.d{{font:400 14px/1.55 {SANS};color:{C["soft"]}}}'
+           f'.sec{{padding:24px 0 14px}}.ss{{font:400 13px {SANS};color:{C["mute"]};margin-top:4px}}'
+           f'.gap{{padding:0 0 22px}}.card{{border:1px solid {C["line"]};border-radius:8px;background:{C["card"]}}}'
+           f'.hero{{display:block;width:100%;max-width:560px;height:auto;border:0;border-radius:7px 7px 0 0}}'
+           f'.in{{padding:20px 22px 22px}}.k{{letter-spacing:2px;margin-bottom:8px}}'
+           f'.new{{background:#fff;color:#000;font-weight:700;font-size:10px;padding:4px 8px;border-radius:2px;margin-right:8px}}'
+           f'.t{{font:400 24px/1.25 {SERIF};color:{C["text"]};margin-bottom:8px}}.d{{margin-bottom:16px}}'
+           f'.p{{font:400 13px/1.5 {SANS};color:{C["soft"]}}}.m{{color:{C["mute"]}}}.w{{color:#fff}}'
+           f'.btn{{display:inline-block;background:#fff;color:#000!important;font:700 13px {SANS};letter-spacing:1px;text-decoration:none;padding:12px 18px;border-radius:4px}}'
+           f'.row{{padding:12px 0;border-top:1px solid {C["line"]}}}.rl{{text-decoration:none;display:block}}'
+           f'.th{{display:block;width:88px;height:auto;border:0;border-radius:4px}}'
+           f'.rt{{font:400 16px/1.3 {SERIF};color:{C["text"]}}}.rm{{font:400 12px/1.5 {SANS};color:{C["mute"]};margin-top:3px}}'
+           f'.ar{{font:400 16px {SANS};color:{C["soft"]};text-align:right}}'
+           f'.ft{{padding:26px 0 0;border-top:1px solid {C["line"]};font:400 11px/1.6 {SANS};color:{C["mute"]};text-align:center}}.ft a{{color:{C["soft"]}}}')
+    pre = E(", ".join(clean_title(g["title"]) for g in (new or feat)[:4]))
+    worth_txt = f" · destacados por US${total_worth:,.0f}" if total_worth else ""
+    mail = (f'<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+            f'<meta name="color-scheme" content="dark"><style>{css}</style></head><body bgcolor="{C["bg"]}">'
+            f'<div style="display:none;max-height:0;overflow:hidden">{pre}</div>'
+            f'<table class="bg" bgcolor="{C["bg"]}" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" class="wrap">'
+            f'<table class="box" width="100%" cellpadding="0" cellspacing="0">'
+            f'<tr><td class="hd"><div class="date">{E(fecha)}</div><div class="h1">Juegos gratis</div>'
+            f'<div class="sub">{E(kicker)} · {len(items)} regalos activos{worth_txt}</div></td></tr>'
+            f'{body}<tr><td class="ft">Datos de <a href="https://www.gamerpower.com">GamerPower.com</a> · Reclamá antes de que cierre cada oferta.</td></tr>'
+            f'</table></td></tr></table></body></html>')
 
     if new:
         names = [clean_title(g["title"]) for g in new]
