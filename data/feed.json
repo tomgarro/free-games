@@ -1,6 +1,78 @@
 {
- "fetched_at": "2026-12-09T05:05:11Z",
+ "fetched_at": "2026-12-10T09:02:42Z",
  "items": [
+  {
+   "id": 3878,
+   "title": "TTPK (Stove) Giveaway",
+   "worth": "$2.99",
+   "thumbnail": "https://www.gamerpower.com/offers/1/6b1a0b99b867e.jpg",
+   "image": "https://www.gamerpower.com/offers/1b/6b1a0b99b867e.jpg",
+   "description": "Claim TTPK for free via Stove. TTPK is a 2d vertical pixel-art rhythm action game.",
+   "instructions": "1. Click the button to visit the giveaway page.\r\n2. Login into your STOVE Store account.\r\n3. Click the button \"Cart\" to add the game to your library",
+   "open_giveaway_url": "https://www.gamerpower.com/open/ttpk-stove-giveaway",
+   "published_date": "2026-12-09 21:16:57",
+   "type": "Game",
+   "platforms": "PC",
+   "end_date": "2026-12-22 23:59:00",
+   "users": 2870,
+   "status": "Active",
+   "gamerpower_url": "https://www.gamerpower.com/ttpk-stove-giveaway",
+   "open_giveaway": "https://www.gamerpower.com/open/ttpk-stove-giveaway"
+  },
+  {
+   "id": 3877,
+   "title": "PInlody Midnight Gold (Epic Games) Giveaway",
+   "worth": "$4.99",
+   "thumbnail": "https://www.gamerpower.com/offers/1/6b1a077733ee3.jpg",
+   "image": "https://www.gamerpower.com/offers/1b/6b1a077733ee3.jpg",
+   "description": "Claim PInlody Midnight Gold for free on Epic Games Store! PInlody Midnight Gold is a 2d pinball game.",
+   "instructions": "1. Click the button to visit the giveaway page.\r\n2. Login into your Epic Games Store account.\r\n3. Click the button to add the game to your library",
+   "open_giveaway_url": "https://www.gamerpower.com/open/pinlody-midnight-gold-epic-games-giveaway",
+   "published_date": "2026-12-09 20:59:19",
+   "type": "Game",
+   "platforms": "PC, Epic Games Store",
+   "end_date": "2027-01-09 23:59:00",
+   "users": 3770,
+   "status": "Active",
+   "gamerpower_url": "https://www.gamerpower.com/pinlody-midnight-gold-epic-games-giveaway",
+   "open_giveaway": "https://www.gamerpower.com/open/pinlody-midnight-gold-epic-games-giveaway"
+  },
+  {
+   "id": 3876,
+   "title": "Wondering Heart (Epic Games) Giveaway",
+   "worth": "$4.99",
+   "thumbnail": "https://www.gamerpower.com/offers/1/6b1a056d75138.jpg",
+   "image": "https://www.gamerpower.com/offers/1b/6b1a056d75138.jpg",
+   "description": "Download Wondering Heart for free via Epic Games Store! Wondering Heart is a 2d casual picture puzzle game with 21 illustrated scenes, Check it out!",
+   "instructions": "1. Click the button to visit the giveaway page.\r\n2. Login into your Epic Games Store account.\r\n3. Click the button to add the game to your library",
+   "open_giveaway_url": "https://www.gamerpower.com/open/wondering-heart-epic-games-giveaway",
+   "published_date": "2026-12-09 20:50:37",
+   "type": "Game",
+   "platforms": "PC, Epic Games Store",
+   "end_date": "2027-01-09 23:59:00",
+   "users": 3850,
+   "status": "Active",
+   "gamerpower_url": "https://www.gamerpower.com/wondering-heart-epic-games-giveaway",
+   "open_giveaway": "https://www.gamerpower.com/open/wondering-heart-epic-games-giveaway"
+  },
+  {
+   "id": 1302,
+   "title": "Call of Juarez: Gunslinger (Steam) Giveaway",
+   "worth": "$14.99",
+   "thumbnail": "https://www.gamerpower.com/offers/1/61b24798b4c85.jpg",
+   "image": "https://www.gamerpower.com/offers/1b/61b24798b4c85.jpg",
+   "description": "Grab Call of Juarez: Gunslinger for free on Steam! Call of Juarez Gunslinger is an epic arcade-style shooting game with stunning Western landscapes and lots of action.",
+   "instructions": "1. Click the button to visit the giveaway page.\r\n2. Download directly via Steam before 11 Dec.\r\n3. Enjoy your new Steam game!",
+   "open_giveaway_url": "https://www.gamerpower.com/open/call-of-juarez-gunslinger",
+   "published_date": "2026-12-09 13:10:38",
+   "type": "Game",
+   "platforms": "PC, Steam",
+   "end_date": "2026-12-11 23:59:00",
+   "users": 24650,
+   "status": "Active",
+   "gamerpower_url": "https://www.gamerpower.com/call-of-juarez-gunslinger",
+   "open_giveaway": "https://www.gamerpower.com/open/call-of-juarez-gunslinger"
+  },
   {
    "id": 3874,
    "title": "Zi (Epic Games) Giveaway",
@@ -14,7 +86,7 @@
    "type": "Game",
    "platforms": "PC, Epic Games Store",
    "end_date": "2026-12-14 23:59:00",
-   "users": 11790,
+   "users": 17690,
    "status": "Active",
    "gamerpower_url": "https://www.gamerpower.com/zi-epic-games-giveaway",
    "open_giveaway": "https://www.gamerpower.com/open/zi-epic-games-giveaway"
@@ -32,7 +104,7 @@
    "type": "Game",
    "platforms": "PC, Epic Games Store",
    "end_date": "2026-12-14 23:59:00",
-   "users": 12370,
+   "users": 18090,
    "status": "Active",
    "gamerpower_url": "https://www.gamerpower.com/julai-epic-games-giveaway",
    "open_giveaway": "https://www.gamerpower.com/open/julai-epic-games-giveaway"
@@ -50,7 +122,7 @@
    "type": "Game",
    "platforms": "Android, iOS",
    "end_date": "2026-12-10 23:59:00",
-   "users": 9960,
+   "users": 11670,
    "status": "Active",
    "gamerpower_url": "https://www.gamerpower.com/hidden-around-the-world-mobile-giveaway",
    "open_giveaway": "https://www.gamerpower.com/open/hidden-around-the-world-mobile-giveaway"
@@ -68,7 +140,7 @@
    "type": "Game",
    "platforms": "PC, Epic Games Store",
    "end_date": "2026-12-10 23:59:00",
-   "users": 23710,
+   "users": 27670,
    "status": "Active",
    "gamerpower_url": "https://www.gamerpower.com/strange-antiquities-epic-games-giveaway",
    "open_giveaway": "https://www.gamerpower.com/open/strange-antiquities-epic-games-giveaway"
@@ -86,7 +158,7 @@
    "type": "Game",
    "platforms": "PC, Itch.io",
    "end_date": "2026-12-31 23:59:00",
-   "users": 68440,
+   "users": 77110,
    "status": "Active",
    "gamerpower_url": "https://www.gamerpower.com/rulebound-itch-io-giveaway",
    "open_giveaway": "https://www.gamerpower.com/open/rulebound-itch-io-giveaway"
@@ -104,7 +176,7 @@
    "type": "Game",
    "platforms": "PC, DRM-Free",
    "end_date": "N/A",
-   "users": 73950,
+   "users": 81580,
    "status": "Active",
    "gamerpower_url": "https://www.gamerpower.com/mysterious-house-pc-giveaway",
    "open_giveaway": "https://www.gamerpower.com/open/mysterious-house-pc-giveaway"
@@ -122,7 +194,7 @@
    "type": "Game",
    "platforms": "PC, DRM-Free",
    "end_date": "N/A",
-   "users": 218250,
+   "users": 225530,
    "status": "Active",
    "gamerpower_url": "https://www.gamerpower.com/my-darkest-witch-pc-giveaway",
    "open_giveaway": "https://www.gamerpower.com/open/my-darkest-witch-pc-giveaway"
@@ -140,7 +212,7 @@
    "type": "Game",
    "platforms": "PC, DRM-Free",
    "end_date": "N/A",
-   "users": 238430,
+   "users": 245770,
    "status": "Active",
    "gamerpower_url": "https://www.gamerpower.com/ancient-evil-pc-giveaway",
    "open_giveaway": "https://www.gamerpower.com/open/ancient-evil-pc-giveaway"
@@ -158,7 +230,7 @@
    "type": "Game",
    "platforms": "PC, DRM-Free",
    "end_date": "N/A",
-   "users": 272680,
+   "users": 279410,
    "status": "Active",
    "gamerpower_url": "https://www.gamerpower.com/last-room-pc-giveaway",
    "open_giveaway": "https://www.gamerpower.com/open/last-room-pc-giveaway"
@@ -176,7 +248,7 @@
    "type": "Game",
    "platforms": "PC, DRM-Free",
    "end_date": "N/A",
-   "users": 342870,
+   "users": 350560,
    "status": "Active",
    "gamerpower_url": "https://www.gamerpower.com/best-plumber-pc-giveaway",
    "open_giveaway": "https://www.gamerpower.com/open/best-plumber-pc-giveaway"
@@ -194,7 +266,7 @@
    "type": "Game",
    "platforms": "PC, DRM-Free",
    "end_date": "N/A",
-   "users": 400100,
+   "users": 407330,
    "status": "Active",
    "gamerpower_url": "https://www.gamerpower.com/battle-ram-pc-giveaway",
    "open_giveaway": "https://www.gamerpower.com/open/battle-ram-pc-giveaway"
@@ -212,7 +284,7 @@
    "type": "Game",
    "platforms": "PC, DRM-Free",
    "end_date": "N/A",
-   "users": 413170,
+   "users": 420490,
    "status": "Active",
    "gamerpower_url": "https://www.gamerpower.com/leaper-pc-giveaway",
    "open_giveaway": "https://www.gamerpower.com/open/leaper-pc-giveaway"
@@ -230,7 +302,7 @@
    "type": "Game",
    "platforms": "PC, Steam",
    "end_date": "N/A",
-   "users": 958320,
+   "users": 968780,
    "status": "Active",
    "gamerpower_url": "https://www.gamerpower.com/dwarven-realms-steam-key-giveaway",
    "open_giveaway": "https://www.gamerpower.com/open/dwarven-realms-steam-key-giveaway"
@@ -248,7 +320,7 @@
    "type": "Game",
    "platforms": "PC",
    "end_date": "N/A",
-   "users": 467140,
+   "users": 474470,
    "status": "Active",
    "gamerpower_url": "https://www.gamerpower.com/gigabash-pc-giveaway",
    "open_giveaway": "https://www.gamerpower.com/open/gigabash-pc-giveaway"
@@ -266,7 +338,7 @@
    "type": "Game",
    "platforms": "VR",
    "end_date": "N/A",
-   "users": 455570,
+   "users": 462120,
    "status": "Active",
    "gamerpower_url": "https://www.gamerpower.com/sharknado-vr-rift-giveaway",
    "open_giveaway": "https://www.gamerpower.com/open/sharknado-vr-rift-giveaway"
@@ -284,7 +356,7 @@
    "type": "Game",
    "platforms": "PC, Itch.io, DRM-Free",
    "end_date": "N/A",
-   "users": 672320,
+   "users": 678710,
    "status": "Active",
    "gamerpower_url": "https://www.gamerpower.com/dual-chroma-academy-carols-itch-io-giveaway",
    "open_giveaway": "https://www.gamerpower.com/open/dual-chroma-academy-carols-itch-io-giveaway"
